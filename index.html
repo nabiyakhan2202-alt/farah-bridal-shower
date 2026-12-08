@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4a101d">
+<title>Farah's Bridal Shower</title>
+<style>
+:root {
+  --wine: #4a101d;
+  --burgundy: #751f35;
+  --rose: #d6a0a8;
+  --ivory: #fff5f0;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  min-height: 100vh;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--ivory);
+  background: var(--wine);
+  overflow-x: hidden;
+}
+.photo-background {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-image: url("farah.webp");
+  background-size: contain;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-color: #310d18;
+}
+.photo-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgba(39, 5, 16, .48),
+    rgba(52, 8, 23, .70)
+  );
+}
+main {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 22px 15px;
+}
+.slide {
+  display: none;
+  width: min(100%, 490px);
+  max-height: calc(100vh - 44px);
+  overflow-y: auto;
+  text-align: center;
+  padding: clamp(27px, 6vw, 43px) clamp(18px, 5vw, 34px);
+  border: 1px solid rgba(246, 210, 215, .78);
+  border-radius: 22px;
+  background: rgba(57, 9, 25, .76);
+  box-shadow: 0 18px 55px rgba(0,0,0,.30);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: reveal .55s ease both;
+}
+.slide.active { display: block; }
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(13px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.eyebrow {
+  color: #e5b8c0;
+  letter-spacing: 3px;
+  font-size: 10px;
+  line-height: 1.7;
+  margin-bottom: 19px;
+}
+h1 {
+  color: #fff1eb;
+  font-size: clamp(35px, 9vw, 49px);
+  line-height: 1.2;
+  font-weight: normal;
+  margin: 8px 0;
+}
+h2 {
+  color: #ffe9e5;
+  font-size: clamp(27px, 7vw, 34px);
+  font-weight: normal;
+  margin: 8px 0 20px;
+}
+.subtitle, .closing {
+  color: #f0d4d5;
+  font-size: 16px;
+  line-height: 1.8;
+  font-style: italic;
+}
+.rule {
+  width: 58px;
+  height: 1px;
+  background: var(--rose);
+  margin: 23px auto;
+}
+.detail { margin: 20px 0; }
+.detail h3 {
+  color: #e3aab5;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin: 0 0 7px;
+}
+.detail p {
+  color: #fff3ee;
+  font-size: 17px;
+  line-height: 1.55;
+  margin: 0;
+}
+.dress-note {
+  color: #f6e1e1;
+  font-size: 15px;
+  line-height: 1.7;
+}
+button {
+  border: 1px solid #e6b9c1;
+  border-radius: 999px;
+  padding: 12px 25px;
+  margin: 9px 5px 0;
+  background: #d6a0a8;
+  color: #46101e;
+  font: 16px Georgia, serif;
+  cursor: pointer;
+  transition: .2s ease;
+}
+button:hover { background: #f3dce0; transform: translateY(-2px); }
+button:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+button.secondary {
+  color: #fff0ed;
+  background: transparent;
+}
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 28px 0;
+}
+.time-box {
+  border: 1px solid rgba(230,185,193,.65);
+  background: rgba(214,160,168,.13);
+  border-radius: 12px;
+  padding: 14px 3px;
+}
+.time-box strong {
+  display: block;
+  color: #fff1eb;
+  font-size: clamp(21px, 5vw, 30px);
+  font-weight: normal;
+  font-variant-numeric: tabular-nums;
+}
+.time-box span {
+  display: block;
+  color: #e8bac3;
+  font-size: 9px;
+  letter-spacing: 1px;
+  margin-top: 6px;
+}
+.slide-count {
+  color: #dcaeb7;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 25px;
+}
+@media (max-width: 380px) {
+  main { padding: 12px; }
+  .slide { max-height: calc(100vh - 24px); padding: 25px 15px; }
+  .detail { margin: 15px 0; }
+  .detail p { font-size: 15px; }
+  .subtitle { font-size: 14px; }
+  .time-box { padding: 12px 1px; }
+}
+@media (max-height: 650px) {
+  main { align-items: start; }
+}
+</style>
+</head>
+<body>
+<div class="photo-background" aria-hidden="true"></div>
+<div class="photo-overlay" aria-hidden="true"></div>
+
+<main>
+  <section class="slide active" id="slide1" aria-label="Welcome">
+    <p class="eyebrow">A SPECIAL CELEBRATION</p>
+    <div class="rule"></div>
+    <h1>Farah's<br>Bridal Shower</h1>
+    <p class="subtitle">A beautiful celebration of love,<br>laughter and new beginnings.</p>
+    <div class="rule"></div>
+    <button type="button" onclick="showSlide(2)">Let's Begin ♡</button>
+    <p class="slide-count">01 / 04</p>
+  </section>
+
+  <section class="slide" id="slide2" aria-label="Event details">
+    <p class="eyebrow">SAVE THE DATE</p>
+    <h2>The Celebration</h2>
+    <div class="rule"></div>
+    <div class="detail"><h3>DATE</h3><p>24 December 2026</p></div>
+    <div class="detail"><h3>TIME</h3><p>7:00 PM onwards</p></div>
+    <div class="detail"><h3>VENUE</h3><p>Zainab's Residence</p></div>
+    <div class="rule"></div>
+    <div class="detail">
+      <h3>DRESS CODE</h3>
+      <p class="dress-note">Please wear black dresses.<br>Let's have fun together! 🖤</p>
+    </div>
+    <button class="secondary" type="button" onclick="showSlide(1)">Back</button>
+    <button type="button" onclick="showSlide(3)">Next →</button>
+    <p class="slide-count">02 / 04</p>
+  </section>
+
+  <section class="slide" id="slide3" aria-label="Countdown">
+    <p class="eyebrow">THE COUNTDOWN BEGINS</p>
+    <h2>Until We Celebrate!</h2>
+    <p class="subtitle">Counting down to Farah's special day...</p>
+    <div class="countdown">
+      <div class="time-box"><strong id="days">000</strong><span>DAYS</span></div>
+      <div class="time-box"><strong id="hours">00</strong><span>HOURS</span></div>
+      <div class="time-box"><strong id="minutes">00</strong><span>MINUTES</span></div>
+      <div class="time-box"><strong id="seconds">00</strong><span>SECONDS</span></div>
+    </div>
+    <p class="subtitle">24 December 2026 · 7:00 PM</p>
+    <button class="secondary" type="button" onclick="showSlide(2)">Back</button>
+    <button type="button" onclick="showSlide(4)">Next →</button>
+    <p class="slide-count">03 / 04</p>
+  </section>
+
+  <section class="slide" id="slide4" aria-label="Final message">
+    <p class="eyebrow">WITH LOVE ♡</p>
+    <div class="rule"></div>
+    <h1>Thank You!</h1>
+    <div class="rule"></div>
+    <p class="closing">
+      Your presence will make this celebration even more special.
+      <br><br>
+      Let's make beautiful memories, share laughter and enjoy every moment together!
+    </p>
+    <div class="rule"></div>
+    <h2>Let's Have Fun Together! ♡</h2>
+    <p class="subtitle">See you there!</p>
+    <button class="secondary" type="button" onclick="showSlide(3)">Back</button>
+    <p class="slide-count">04 / 04</p>
+  </section>
+</main>
+
+<script>
+function showSlide(number) {
+  document.querySelectorAll(".slide").forEach(function (slide) {
+    slide.classList.remove("active");
+  });
+
+  const next = document.getElementById("slide" + number);
+  if (next) {
+    next.classList.add("active");
+    next.scrollTop = 0;
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+const eventTime = new Date("2026-12-24T19:00:00+05:30").getTime();
+
+function updateCountdown() {
+  const remaining = eventTime - Date.now();
+  const ids = ["days", "hours", "minutes", "seconds"];
+
+  if (remaining <= 0) {
+    ids.forEach(id => document.getElementById(id).textContent = "00");
+    return;
+  }
+
+  const values = [
+    Math.floor(remaining / 86400000),
+    Math.floor((remaining % 86400000) / 3600000),
+    Math.floor((remaining % 3600000) / 60000),
+    Math.floor((remaining % 60000) / 1000)
+  ];
+
+  ids.forEach((id, index) => {
+    document.getElementById(id).textContent =
+      String(values[index]).padStart(index === 0 ? 3 : 2, "0");
+  });
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>
